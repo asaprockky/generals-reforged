@@ -173,6 +173,11 @@ Zero Hour folder. Nothing else was changed.
 
 WHAT IS INCLUDED
 - 70+ retail data bug fixes (INI, WND, map.ini, strings)
+- Skirmish AI: spends money faster, rebuilds sooner, defends a wider area,
+  Brutal AI gathers faster, China AIs now get their carpet bomb
+- Balance: faster China tanks, cheaper and faster Hackers, better Sentry
+  Drone, Paladin, Comanche and Hold the Line, weaker Anthrax Scud Storm.
+  Full list: docs/ai-and-balance-changes.md in the source repository
 - English text and voices (also on Russian repacks)
 - High detail preset raised: more particles, longer tank tracks, heat haze
 
@@ -205,7 +210,7 @@ def write_text(path, text, crlf=True):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("version", nargs="?", default="v1.0")
+    ap.add_argument("version", nargs="?", default="v1.1")
     args = ap.parse_args()
 
     stage()
