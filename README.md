@@ -8,6 +8,7 @@ A fan mod for **Command & Conquer Generals Zero Hour**, built on the open-source
 - Better group movement: groups move side by side instead of single file;
   Ctrl+F formations keep their shape and move at the speed of the slowest unit
 - 70+ retail bug fixes (data and engine), English text everywhere
+- Smarter skirmish AI settings and moderate balance fixes, see `docs/ai-and-balance-changes.md`
 - LAN multiplayer: everyone runs the same package, so the game rules match on every PC
 
 ## Play
@@ -36,9 +37,9 @@ Allow the game through Windows Firewall when asked.
 `GeneralsReforged-RetailMod-<version>.zip` is the Reforged data as a plain mod for the original
 Zero Hour 1.04 game: no custom exe. Run `Install-Reforged.cmd` (copies `!GeneralsReforged.big`
 into the Zero Hour folder), then start the game normally; `Uninstall-Reforged.cmd` removes it.
-It has the data bug fixes, English text and the raised High preset. Widescreen, farther zoom,
+It has the data bug fixes, the AI and balance changes, English text and the raised High preset. Widescreen, farther zoom,
 group movement, smooth rendering and the engine fixes need the full release.
-Build it with `python tools/make-retail-mod.py v1.0`.
+Build it with `python tools/make-retail-mod.py v1.1`.
 
 ## Repository
 
