@@ -71,7 +71,7 @@ def walk_contexts(text, path, out, strays):
                 else:
                     word = c.split()[0]
                     out.add((ctx, word))
-                    if word in inilib.NESTED_WORDS:
+                    if inilib.is_nested_open(c):  # also "ConditionState X" without '=' (retail typo the game accepts)
                         stack.append(word)
                 j += 1
             i = j + 1

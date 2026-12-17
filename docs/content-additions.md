@@ -138,6 +138,52 @@ a variant. The retail setup screen's own "Limit Superweapons" option still works
 
 Test: Skirmish and Network setup: open the starting money list, pick $1,000,000, start, check the money.
 
+## 6. Soviet faction (playable)
+
+**Soviet Union** is a new side in the Skirmish and LAN faction list. It was parked before because the
+faction generator wrote each INI kind to its own folder (`Data\INI\Weapon\*.ini`, ...), which the
+Reforged engine reads but the retail exe does not. `tools/factiongen/build.py` now writes every kind into
+its main file (see `tools/factiongen/README.md`), so the side loads on the retail exe too. The faction is
+generated from `tools/factiongen/specs/soviet.py`; rerun `python tools/factiongen/build.py soviet` and
+`python tools/factiongen/merge_strings.py` after editing the spec.
+
+Art is placeholder: every unit and building is a full clone of a retail China block (the hero: GLA's
+Jarmen Kell), in Soviet red (`PreferredColor R:200 G:16 B:16`; house color only, textures are retail).
+The side uses China's control bar art (a cloned `ControlBarScheme` with `Side Soviet`, because the game
+picks the control bar by side name), China's load and score screens, China's upgrades, and China's
+general's promotion tree and powers (the side has `SCIENCE_CHINA`, and its Command Center is China's,
+so it also gets the new Napalm Strike).
+
+| Soviet | Based on | Cost | Changed |
+|---|---|---|---|
+| Headquarters, Power Station, Barracks, Supply Depot, Tank Factory, Airfield, Political Office, Bunker, Flak Gun, Missile Silo | China Command Center, Power Plant, Barracks, Supply Center, War Factory, Airfield, Propaganda Center, Bunker, Gattling Cannon, Nuclear Missile | retail | names; build buttons and prerequisites point at Soviet buildings |
+| Construction Truck, Supply Truck | China Dozer, Supply Truck | retail | |
+| Conscript | Red Guard | $250 (was $300) | cheaper, trained in pairs like the Red Guard |
+| Anti-Tank Team | Tank Hunter | retail | |
+| Red Army Sniper (hero, one at a time) | Jarmen Kell | $1500 | starts at Veteran; needs Barracks + Political Office |
+| T-34/85 | Battlemaster | $700 (was $800), 9 s (was 10 s) | cheaper, faster to build |
+| IS-2 Heavy Tank | Overlord | $1800 (was $2000) | health 1100 → 1150; keeps the three add-ons |
+| Katyusha | Inferno Cannon | retail | |
+| Flak Tank | Gattling Tank | retail | |
+| Troop Truck | Troop Crawler | retail | comes with Conscripts |
+| Flame Tank | Dragon Tank | retail | |
+| Yak Fighter | MiG | retail | |
+
+Not in the Soviet roster: Hacker, Black Lotus (the Sniper takes her button), Listening Outpost, ECM Tank,
+Nuke Cannon, Helix, Internet Center, Speaker Tower, and the Overlord Fortress (its button is removed from the
+Soviet Headquarters). Their build buttons are dropped automatically when the China command sets are cloned.
+
+Limits, and why:
+- **Human players only.** The skirmish AI's build orders and attacks come from EA's `SkirmishScripts.scb`,
+  which has scripts only for the retail sides. An AI player given the Soviet side becomes a player with no
+  scripts and does nothing (`Player::initFromDict` in EA's source). Choosing **Random** for an AI slot can
+  pick the Soviet side; pick a faction for AI players.
+- No Soviet EVA voice or unit voices: units use the voices of the unit they are cloned from.
+- Every player in a LAN game needs the same mod (this was already true).
+
+Test: Skirmish, pick Soviet Union for yourself against a China AI: build every building and unit, buy
+upgrades, reach Rank 1/3/5 and buy and fire general's powers, check the control bar art and the score screen.
+
 ## Verification
 
 Static only, no game run here (no Windows or game install in this environment):
