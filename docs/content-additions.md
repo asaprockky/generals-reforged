@@ -56,6 +56,53 @@ from the bar on the left; check the icon, tooltip and cooldown.
 Files: `Science.ini`, `SpecialPower.ini`, `ObjectCreationList.ini`, `CommandButton.ini`,
 `CommandSet.ini`, `PlayerTemplate.ini`, the 12 Command Center objects, `generals.csf` (13 labels).
 
+## 2. Heroes
+
+Colonel Burton, Black Lotus and Jarmen Kell (and every general's copy of them) now start at
+**Veteran** rank, using the same module as China's Red Guard Training (`VeterancyGainCreate`). Each also
+gets one perk with a retail module:
+
+| Hero | Perk | Module |
+|---|---|---|
+| Colonel Burton (USA, Superweapon, Laser, Air Force) | Detects stealthed units in his sight range (150) | `StealthDetectorUpdate` |
+| Black Lotus (China, Tank, Infantry, Nuke) | Heals 2 HP per second after 10 s without damage | `AutoHealBehavior` |
+| Jarmen Kell (GLA, Toxin) | Detects stealthed units in his sight range (200) | `StealthDetectorUpdate` |
+| Jarmen Kell (Demolition, Stealth) | Heals 2 HP per second after 10 s without damage (these two already detect stealth in retail) | `AutoHealBehavior` |
+
+The Infantry General's Black Lotus already started at Veteran in retail, so she only gets the perk.
+Why: heroes cost $1500 and are often lost to one tank shell before they matter; a head start and a
+scouting or survival perk makes them worth their price without changing what they do.
+
+Test: build each hero, check the Veteran chevron, park Burton or Kell next to a stealthed unit (GLA
+Rebel with camouflage, Black Lotus) and check it is revealed; damage Black Lotus and wait.
+
+## 3. Super units
+
+One per faction, **one at a time** (`MaxSimultaneousOfType = 1`), full clones of a retail unit (retail
+model, voice, upgrades), so each general's copy keeps that general's upgrades.
+
+| Unit | Faction (generals) | Built at | Needs | Cost / time | Stats vs. the unit it is based on |
+|---|---|---|---|---|---|
+| Comanche Gunship | USA, Superweapon, Laser, Air Force | Airfield (button 5) | Airfield, Strategy Center | $2500 / 30 s | Comanche $1500: health 220 → 380, rocket pods without the upgrade |
+| Overlord Fortress | China, Nuke | Command Center (button 11) | War Factory, Propaganda Center | $3000 / 30 s | Overlord $2000: health 1100 → 1500, built-in Propaganda Tower aura (heals 1 %/s in 150 range, 2 % with Subliminal Messaging, also heals itself, as the Emperor's); can still add a Battle Bunker or Gattling Cannon |
+| Marauder Warlord | GLA, Toxin, Demolition | Command Center (button 3) | Arms Dealer, Palace | $2400 / 25 s | Marauder $800: health 500 → 900, fires the fully salvaged twin cannon from the start |
+
+Where they are built: China's War Factory and GLA's Arms Dealer have all 14 buttons in use, and moving
+an upgrade button elsewhere would stop the skirmish AI from researching it. The Command Center already
+builds vehicles (dozer / worker), so it builds these two.
+
+Not included, and why:
+- Tank General: the Emperor is already the Tank General's Overlord with a built-in Propaganda Tower.
+  Infantry General: no Overlord. Stealth General: no Marauder.
+- "Bunker and Gattling at once" on one Overlord: the Overlord holds one add-on (one rider slot,
+  `OverlordContain Slots = 1`), and the add-ons are separate objects. The Fortress gets the Propaganda
+  Tower built in instead, so it has two of the three.
+- The Marauder Warlord shows the plain turret until it picks up salvage: the turret model is picked by
+  the salvage level, which only crates set.
+
+Test: build each, check the cost, limit (button greys out with one alive), the rocket pods / aura / twin
+cannon, and that the Fortress can buy the Bunker or Gattling.
+
 ## Verification
 
 Static only, no game run here (no Windows or game install in this environment):

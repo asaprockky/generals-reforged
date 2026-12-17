@@ -54,6 +54,15 @@ class Tree:
                 self.files[rel] = f.read().splitlines()
         return self.files[rel]
 
+    def new_file(self, rel, header):
+        """Start a new mod file (or reuse it if an earlier content script made it)."""
+        path = os.path.join(MOD, rel)
+        if rel not in self.files:
+            if os.path.exists(path):
+                self.lines(rel)
+            else:
+                self.files[rel] = [header, ""]
+
     def find_block(self, rel, btype, name):
         lines = self.lines(rel)
         hits = [(s, e) for t, n, s, e in inilib.parse_blocks("\n".join(lines))
@@ -210,3 +219,35 @@ class Tree:
             csf.save(CSF)
             print(f"generals.csf: {added} labels added, {len(self.strings) - added} updated")
         print(f"{self.feature}: wrote {len(self.files)} INI file(s)")
+
+
+# ------------------------------------------------------------------------------------------------
+# Cloning (reuses the faction generator's block builder)
+
+import build as _factiongen  # noqa: E402  (tools/factiongen/build.py)
+
+
+def side_of(text):
+    m = re.search(r"^\s*Side\s*=\s*(\S+)", text, re.M)
+    return m.group(1) if m else None
+
+
+def clone_object(t, spec):
+    """Build a new Object from a factiongen-style spec dict (clone, name, set, body, weapon_sets,
+    prerequisites, remove_modules, add, display, command_set, tokens). Returns (text, button text or None)."""
+    src = t.idx.get(spec.get("kind", "Object"), spec["clone"])
+    side = side_of(src) or "Civilian"
+    kind, name, text = _factiongen.build_block(t.idx, spec, side, {}, t.strings)
+    btn = None
+    if spec.get("button"):
+        _k, _n, btn = _factiongen.build_button(t.idx, spec, side, t.strings)
+    return text, btn
+
+
+def clone_block(t, kind, src, new, tokens=None, fields=None):
+    text = inilib.rename(t.idx.get(kind, src), src, new)
+    if tokens:
+        text = inilib.replace_tokens(text, tokens)
+    if fields:
+        text = inilib.set_fields(text, fields)
+    return text
