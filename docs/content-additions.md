@@ -103,6 +103,26 @@ Not included, and why:
 Test: build each, check the cost, limit (button greys out with one alive), the rocket pods / aura / twin
 cannon, and that the Fortress can buy the Bunker or Gattling.
 
+## 4. Experimental weapons
+
+One per faction, built from retail weapons, models and effects.
+
+| Unit | Faction (generals) | Built at | Needs | Cost | How it works |
+|---|---|---|---|---|---|
+| Laser Crusader | USA, Superweapon | War Factory (button 12) | War Factory, Strategy Center | $1200 / 12 s | The Laser General's laser tank (its model and `Lazr_CrusaderTankGun`), given to the two USA sides that never had it. Uses the normal Crusader's drone upgrades. |
+| EMP Trooper | China, Tank, Infantry, Nuke | Barracks (button 5) | Barracks, Propaganda Center | $450 / 8 s | Tank Hunter whose rockets do `SUBDUAL_VEHICLE` damage (260 per hit, every 2 s) instead of normal damage. That fills a vehicle's subdual meter, the ECM Tank's and Microwave Tank's mechanic: 2 hits disable a Crusader or Battlemaster (cap 480–500), 4 an Overlord (cap 1000). The meter drains at 100 per second, so the tank recovers a few seconds later. No damage to infantry, aircraft or buildings (their armor takes 0 % subdual damage). |
+| Toxin Rocket Buggy | GLA, Toxin, Demolition, Stealth | Command Center (button 9; Toxin 4; Stealth 3) | Arms Dealer, Palace | $1200 / 12 s | Rocket Buggy ($900) whose 6 rockets each leave a small toxin field where they land (`ProjectileDetonationOCL = OCL_PoisonFieldSmall`, the Toxin Shell field, the same mechanic as the Inferno Cannon's firewall). AP Rockets still apply. |
+
+Not included, and why:
+- China "microwave artillery": the China War Factory has no free button (see super units), and the
+  Microwave Tank's beam is drawn by its own model's bones. The EMP Trooper gives China the same idea
+  (disable vehicles from range) from the Barracks.
+- Laser General: already has the laser tank. Air Force General: has no tanks. 
+- The GLA Arms Dealer has no free button, so the Toxin Rocket Buggy is built at the Command Center.
+
+Test: build each; check the Laser Crusader hits instantly, two EMP Troopers stop a tank for a few
+seconds and ignore infantry, and the Toxin Buggy's rockets leave green fields that hurt infantry.
+
 ## Verification
 
 Static only, no game run here (no Windows or game install in this environment):
