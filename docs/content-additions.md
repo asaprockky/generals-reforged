@@ -123,6 +123,21 @@ Not included, and why:
 Test: build each; check the Laser Crusader hits instantly, two EMP Troopers stop a tank for a few
 seconds and ignore infantry, and the Toxin Buggy's rockets leave green fields that hurt infantry.
 
+## 5. Game modes
+
+New starting money choices in the Skirmish and LAN setup screens: **$2,000** (low money: every
+dollar counts), **$100,000** and **$1,000,000** (build everything, superweapon battles), next to
+retail's $5,000 / $10,000 (default) / $20,000 / $50,000. They come from `MultiplayerStartingMoneyChoice`
+blocks in `Data\INI\Multiplayer.ini` (the file is new in `mod/`: the retail file plus three blocks).
+
+Not possible here, and why: superweapons-only, a 10-minute no-rush and infantry-only games need map
+files whose scripts (made in WorldBuilder) enforce the rule, for example by blocking build buttons
+for 10 minutes. Map files are binary; nothing here can write one and check it loads, and a broken map
+can crash the map list. A `map.ini` override would change the normal map for everyone instead of adding
+a variant. The retail setup screen's own "Limit Superweapons" option still works.
+
+Test: Skirmish and Network setup: open the starting money list, pick $1,000,000, start, check the money.
+
 ## Verification
 
 Static only, no game run here (no Windows or game install in this environment):
