@@ -160,7 +160,7 @@ so it also gets the new Napalm Strike).
 | Construction Truck, Supply Truck | China Dozer, Supply Truck | retail | |
 | Conscript | Red Guard | $250 (was $300) | cheaper, trained in pairs like the Red Guard |
 | Anti-Tank Team | Tank Hunter | retail | |
-| Red Army Sniper (hero, one at a time) | Jarmen Kell | $1500 | starts at Veteran; needs Barracks + Political Office |
+| Red Army Sniper (hero, one at a time) | Jarmen Kell | $1500 | starts at Veteran and detects stealth (section 2); needs Barracks + Political Office |
 | T-34/85 | Battlemaster | $700 (was $800), 9 s (was 10 s) | cheaper, faster to build |
 | IS-2 Heavy Tank | Overlord | $1800 (was $2000) | health 1100 → 1150; keeps the three add-ons |
 | Katyusha | Inferno Cannon | retail | |
@@ -186,9 +186,18 @@ upgrades, reach Rank 1/3/5 and buy and fire general's powers, check the control 
 
 ## Verification
 
-Static only, no game run here (no Windows or game install in this environment):
-- `python tools/check-retail-fields.py`: 0 problems (fields and modules all occur in retail data).
-- `python tools/check-ini-refs.py`: only the 2 known map.ini references from before.
-- `python tools/make-retail-mod.py v1.2`: the .big round-trips byte for byte.
+Static only: there is no Windows or Zero Hour install here, so **nothing was run in the game**.
+- `python tools/check-retail-fields.py`: 0 problems. Every field, module and nested block in `mod/`
+  occurs in a retail block of the same kind (the retail exe stops at startup on unknown ones). The few
+  that retail data never uses are checked by hand against EA's source and listed in the script's `ALLOW`.
+- `python tools/check-ini-refs.py`: every object, weapon, OCL, upgrade, science, special power, command
+  set, button and button image named on a changed line exists. Only the 2 known `map.ini` references
+  from before remain (`EnglishTVStatioCommandSet`, a retail typo on two campaign maps).
+- `python tools/check-blocks.py` (new): no new name defined twice, no module tag used twice in an
+  object, command set slots in range, 82 of 128 upgrades used, every new label in `generals.csf`. One
+  known old finding: `OBJECT:GLAStatue` on campaign map MD_CHI03 has no string (shows as a missing label).
+- `python tools/make-retail-mod.py v1.2`: 150 files, the .big round-trips byte for byte.
 
-To test in game, see the checklist under each section.
+What only a game test can show: balance, whether the AI copes with the new player units, whether the
+Overlord Fortress and Marauder Warlord leave the Command Center cleanly at their size, how the EMP
+Trooper's subdual damage feels, and the Soviet control bar and screens.

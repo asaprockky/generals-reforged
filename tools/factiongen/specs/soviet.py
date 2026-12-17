@@ -127,8 +127,8 @@ BLOCKS = [
     # ---------------------------------------------------------------- hero (China's Barracks builds Black Lotus; this replaces her)
     unit("Sov_Sniper", "GLAInfantryJarmenKell", "Red Army Sniper", "Red Army &Sniper",
          "Hero, one at a time. Long-range rifle; can shoot the crew out of a vehicle. Starts at Veteran.|Strong against: Infantry, Vehicles",
-         prerequisites=["Object = Sov_Barracks", "Object = Sov_PoliticalOffice"],
-         add="  Behavior = VeterancyGainCreate ModuleTag_RF_Veteran\r\n    StartingLevel = VETERAN\r\n  End"),
+         prerequisites=["Object = Sov_Barracks", "Object = Sov_PoliticalOffice"]),
+    # (Jarmen Kell already starts at Veteran and detects stealth: tools/content/02_heroes_super_units.py)
 ]
 
 # The China Barracks set builds Black Lotus in slot 4; the Soviet clone builds the Sniper there instead.
