@@ -31,6 +31,15 @@ LAN with a friend: both use the same release, then Multiplayer → Network, one 
 the other joins. Not on the same network? Use a virtual LAN such as Radmin VPN or ZeroTier.
 Allow the game through Windows Firewall when asked.
 
+## Mod for a clean Zero Hour install (original game exe)
+
+`GeneralsReforged-RetailMod-<version>.zip` is the Reforged data as a plain mod for the original
+Zero Hour 1.04 game: no custom exe. Run `Install-Reforged.cmd` (copies `!GeneralsReforged.big`
+into the Zero Hour folder), then start the game normally; `Uninstall-Reforged.cmd` removes it.
+It has the data bug fixes, English text and the raised High preset. Widescreen, farther zoom,
+group movement, smooth rendering and the engine fixes need the full release.
+Build it with `python tools/make-retail-mod.py v1.0`.
+
 ## Repository
 
 | Path | What |
