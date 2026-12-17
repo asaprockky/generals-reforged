@@ -7,7 +7,7 @@ and `specs/soviet.py` for a working example (tested in game).
 ## Workflow
 ```
 python tools/factiongen/build.py <spec> --dry-run   # validate only
-python tools/factiongen/build.py <spec>             # write mod/Data/INI/<Kind>/Reforged_<Side>.ini + out/<Side>.strings.json
+python tools/factiongen/build.py <spec>             # write mod/Data/INI/Object/Reforged_<Side>.ini, a section in each main INI + out/<Side>.strings.json
 python tools/check-ini-refs.py                      # must end with "0 unresolved reference(s)"
 ```
 `merge_strings.py` (strings -> generals.csf), `deploy.py install` and in-game tests are run by the lead, one at a
@@ -18,16 +18,28 @@ time (the game allows one instance). Test command: `generalszh.exe -setCwd <game
 - **Full clones only.** `ObjectReskin` can change only Draw/geometry. Every unit/building is a full `Object` copy
   (the builder does this from `clone=`). Never clone an ObjectReskin.
 - **Load order.** Science -> PlayerTemplate -> FXList -> Weapon -> ObjectCreationList -> Locomotor -> SpecialPower
-  -> Armor -> Object -> Upgrade -> CommandButton -> CommandSet. Each loads `X.ini` then `X\*.ini`. Weapons, armor,
-  FX, OCLs, locomotors and special powers are looked up **while parsing** objects, so they must exist in an
-  earlier stage (the builder writes each kind to its own folder, which satisfies this). Upgrades and command
+  -> Armor -> Object -> Upgrade -> CommandButton -> CommandSet. Weapons, armor, FX, OCLs, locomotors and special
+  powers are looked up **while parsing** objects, so they must exist in an earlier stage. Upgrades and command
   sets referenced from objects are looked up later by name.
+- **The retail exe reads only `Data\INI\<Kind>.ini`** for every kind except objects (EA source,
+  `GameEngine.cpp`; only the `Data\INI\Object` folder is read whole). The Reforged engine reads `<Kind>\*.ini`
+  too, but the clean-install mod runs on the retail exe, so the builder writes every kind except objects into
+  a marked section at the end of its main file (copied from `baseline/zh` first if `mod/` lacks it). A rerun
+  replaces the section. Objects go to `Data\INI\Object\Reforged_<Side>.ini`.
+- **Control bar art is picked by side name** (`ControlBarSchemeManager::setControlBarSchemeByPlayerTemplate`
+  uses `Side`, not `BaseSide`). `FACTION["control_bar_scheme"]` clones a retail scheme with `Side = <Side>`.
 - **Unknown names are fatal** in: CommandSet button lists, Science prerequisites, CommandButton
   `Object=/Upgrade=/Science=/SpecialPower=`. The builder checks the common cases; `check-ini-refs.py` more.
 - **Unknown fields** inside a block are fatal at startup. Only use fields that exist in retail blocks of the same
   type; when unsure, clone a retail block that already has the field.
-- **New side gets for free:** control bar = base side's scheme; build list in skirmish if `StartingBuilding` set.
-  No AI (human-only factions, as decided). EVA speech is silent unless added later.
+- **New side gets for free:** a slot in the Skirmish / LAN faction list (and in Random) if `StartingBuilding` is
+  set. No AI (human-only factions, as decided): an AI player given the side becomes a player with no scripts and
+  does nothing (`Player::initFromDict`, "quietly making into nonskirmish"). EVA speech is silent unless added later.
+- **Command sets can be cloned** with `CLONE_SETS = {retail set: new set}`: every construct button is switched
+  to the new faction's button for the same retail object, and construct buttons for objects the faction lacks
+  are dropped. `SET_OVERRIDES = {set: {slot: button or None}}` then changes single slots.
+- `FACTION["science_sets"]` / `["shortcut_set_name"]` reuse a retail promotion tree and power bar instead of
+  generating empty ones.
 - **General's powers** (promotion panel): all three rank command sets must exist (the builder creates
   `SCIENCE_<SIDE>_CommandSetRank1/3/8` from `FACTION["rank_sets"]`). Slots: Rank1 = 4, Rank3 = 15, Rank8 = 4.
   Chain per power:

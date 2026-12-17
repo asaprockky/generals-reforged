@@ -9,6 +9,8 @@ A fan mod for **Command & Conquer Generals Zero Hour**, built on the open-source
   Ctrl+F formations keep their shape and move at the speed of the slowest unit
 - 70+ retail bug fixes (data and engine), English text everywhere
 - Smarter skirmish AI settings and moderate balance fixes, see `docs/ai-and-balance-changes.md`
+- New content: a playable Soviet faction, new general's powers, hero perks, super units, experimental
+  weapons and more starting money choices, see `docs/content-additions.md`
 - LAN multiplayer: everyone runs the same package, so the game rules match on every PC
 
 ## Play
@@ -37,9 +39,10 @@ Allow the game through Windows Firewall when asked.
 `GeneralsReforged-RetailMod-<version>.zip` is the Reforged data as a plain mod for the original
 Zero Hour 1.04 game: no custom exe. Run `Install-Reforged.cmd` (copies `!GeneralsReforged.big`
 into the Zero Hour folder), then start the game normally; `Uninstall-Reforged.cmd` removes it.
-It has the data bug fixes, the AI and balance changes, English text and the raised High preset. Widescreen, farther zoom,
+It has the data bug fixes, the AI and balance changes, the new content (Soviet faction, powers, heroes, super
+units, experimental weapons, starting money), English text and the raised High preset. Widescreen, farther zoom,
 group movement, smooth rendering and the engine fixes need the full release.
-Build it with `python tools/make-retail-mod.py v1.1`.
+Build it with `python tools/make-retail-mod.py v1.2`.
 
 ## Repository
 
@@ -48,8 +51,7 @@ Build it with `python tools/make-retail-mod.py v1.1`.
 | `mod/` | Reforged game data (INI, strings, UI), packed into `ZHReforged.big` |
 | `docs/reforged-engine.patch` | Engine changes against GeneralsGameCode `0909348122717b4b758d7f45b8e14c5b31cbadb9` |
 | `docs/` | Design notes, bug audit, test captures |
-| `tools/` | Archive tool, engine build script, release packager, faction generator |
-| `parked/` | Unfinished new-faction work (not in the release) |
+| `tools/` | Archive tool, engine build script, release packagers, faction generator (`factiongen/`), content scripts (`content/`), data checks |
 
 Build the engine: clone GeneralsGameCode at the commit above, `git apply docs/reforged-engine.patch`,
 then `tools/build-engine.cmd` (VS 2022 Build Tools). Build a release: `python tools/make-release.py v1.0`.

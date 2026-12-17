@@ -21,7 +21,7 @@ DEF_KINDS = {
     "Object": "object", "ObjectReskin": "object", "ObjectCreationList": "ocl", "Weapon": "weapon",
     "Armor": "armor", "DamageFX": "damagefx", "Upgrade": "upgrade", "CommandButton": "button",
     "CommandSet": "commandset", "FXList": "fx", "ParticleSystem": "particle", "Locomotor": "locomotor",
-    "SpecialPower": "specialpower", "Science": "science",
+    "SpecialPower": "specialpower", "Science": "science", "MappedImage": "image",
 }
 
 # (regex on a changed line, kind, group index); names NONE/None are ignored
@@ -41,6 +41,17 @@ REFS = [
     (r"^\s*(?:FXList|FX)\s*=\s*(?:\w+\s+)?(FX_\S+)", "fx"),
     (r"^\s*(?:ParticleSystem|ParticleSysBone\s*=\s*\S+)\s*=?\s*(\S+)", None),
     (r"^\s*IntrinsicSciences\s*=\s*([\w ]+)", "science"),
+    (r"^\s*(?:RequiredScience|PrerequisiteSciences|GrantScience)\s*=\s*([\w ]+)", "science"),
+    (r"^\s*Science\s*=\s*([\w ]+)", "science"),
+    (r"^\s*(?:SpecialPower|SpecialPowerTemplate)\s*=\s*(\S+)", "specialpower"),
+    (r"^\s*Upgrade\s*=\s*(\S+)", "upgrade"),
+    (r"^\s*(?:ButtonImage|SelectPortrait|ButtonImageName)\s*=\s*(\S+)", "image"),
+    (r"^\s*Locomotor\s*=\s*\w+\s+([\w ]+)", "locomotor"),
+    (r"^\s*(?:Transport|PutInContainer)\s*=\s*(\S+)", "object"),
+    (r"^\s*Payload\s*=\s*(\S+)", "object"),
+    (r"^\s*Object\s*=\s*([\w ]+)", "object"),
+    (r"^\s*(?:UpgradeOCL)\s*=\s*\S+\s+(\S+)", "ocl"),
+    (r"^\s*UpgradeOCL\s*=\s*(\S+)", "science_or_upgrade"),
 ]
 
 
@@ -63,6 +74,7 @@ def strip(line):
 def main():
     files = effective_files()
     defs = {k: set() for k in set(DEF_KINDS.values())}
+    # MappedImage definitions live in Data\INI\MappedImages\**, picked up by effective_files() too
     for rel, full in files.items():
         with open(full, encoding="latin-1") as f:
             for line in f:
@@ -104,11 +116,19 @@ def main():
                     for name in m.group(1).split():
                         if name.upper() in ("NONE", "NO", "YES") or name.startswith(("+", "-")):
                             continue
-                        if kind == "button" and not name.lower().startswith(("command_", "early_", "airf_", "lazr_", "supw_", "nuke_", "infa_", "tank_", "chem_", "demo_", "slth_", "boss_")):
+                        if kind == "button" and not name.lower().startswith(("command_", "early_", "airf_", "lazr_", "supw_", "nuke_", "infa_", "tank_", "chem_", "demo_", "slth_", "boss_", "reforged_", "sov_", "supw_", "gc_")):
                             continue
-                        if name.lower() not in defs[kind]:
+                        if kind == "science_or_upgrade":
+                            if name.lower() in defs["science"] or name.lower() in defs["upgrade"]:
+                                continue
+                            kind_shown = "science/upgrade"
+                        elif name.lower() in defs[kind]:
+                            continue
+                        else:
+                            kind_shown = kind
+                        if True:
                             problems += 1
-                            print(f"{rel}:{idx + 1}: unknown {kind} '{name}'  <- {code.strip()}")
+                            print(f"{rel}:{idx + 1}: unknown {kind_shown} '{name}'  <- {code.strip()}")
             # block balance relative to baseline
             def balance(lines):
                 opens = sum(1 for l in lines if re.match(r"^\s*(Object|ObjectReskin|ObjectCreationList|Weapon|Armor|CommandSet|CommandButton|Upgrade|ParticleSystem|FXList|Locomotor)\s+\S+\s*$", strip(l)))

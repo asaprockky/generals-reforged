@@ -46,7 +46,9 @@ def is_nested_open(code):
         key = code.split("=", 1)[0].strip()
         return key in NESTED_KEYS
     word = code.split()[0]
-    return word in NESTED_WORDS
+    # The game's tokenizer treats '=' as optional, and retail data has openers without it
+    # (e.g. "ConditionState  REALLYDAMAGED ATTACKING" in ChinaTankGattling).
+    return word in NESTED_WORDS or (word in NESTED_KEYS and len(code.split()) > 1)
 
 
 def effective_ini_files():
