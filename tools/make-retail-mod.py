@@ -178,6 +178,18 @@ WHAT IS INCLUDED
 - Balance: faster China tanks, cheaper and faster Hackers, better Sentry
   Drone, Paladin, Comanche and Hold the Line, weaker Anthrax Scud Storm.
   Full list: docs/ai-and-balance-changes.md in the source repository
+- New content (full list: docs/content-additions.md in the source repository):
+  * Soviet Union: a new playable side for human players (placeholder art:
+    China models in Soviet red). The skirmish AI cannot play it, so don't
+    give AI players "Random" while the mod is installed.
+  * General's powers (Rank 3): USA Humvee Drop, China Napalm Strike,
+    GLA Tunnel Ambush
+  * Heroes start at Veteran; Burton and Kell detect stealth, Black Lotus heals
+  * Super units, one at a time: Comanche Gunship (USA Airfield), Overlord
+    Fortress (China Command Center), Marauder Warlord (GLA Command Center)
+  * Experimental weapons: Laser Crusader (USA War Factory), EMP Trooper
+    (China Barracks), Toxin Rocket Buggy (GLA Command Center)
+  * Starting money choices $2,000, $100,000 and $1,000,000
 - English text and voices (also on Russian repacks)
 - High detail preset raised: more particles, longer tank tracks, heat haze
 
@@ -210,7 +222,7 @@ def write_text(path, text, crlf=True):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("version", nargs="?", default="v1.1")
+    ap.add_argument("version", nargs="?", default="v1.2")
     args = ap.parse_args()
 
     stage()
